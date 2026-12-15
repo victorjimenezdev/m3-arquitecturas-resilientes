@@ -1,0 +1,17 @@
+{
+  "name": "m3-arquitecturas-resilientes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env local.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check local.mjs && node --check port.mjs && node --check src/aws.mjs && node --check load.js && node --check test/local-load.js && node --check test/burst.js && npm test",
+    "load": "node --env-file-if-exists=.env scripts/k6.mjs load.js",
+    "burst": "node --env-file-if-exists=.env scripts/k6.mjs test/burst.js",
+    "build:lambda": "bash scripts/build_lambda_zip.sh"
+  }
+}
